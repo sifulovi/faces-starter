@@ -22,7 +22,7 @@ term, add it here and to `messages_bn.properties`.
 | Administrator | অ্যাডমিন | The person |
 | Administration | প্রশাসন | The menu section |
 | Account | অ্যাকাউন্ট | |
-| Role | ভূমিকা | |
+| Role | রোল | Not ভূমিকা |
 | Permission, access | অনুমতি | |
 | Username | ইউজারনেম | Not ব্যবহারকারীর নাম |
 | Full name | পুরো নাম | |
@@ -37,12 +37,12 @@ term, add it here and to `messages_bn.properties`.
 | English | Bangla | Note |
 |---|---|---|
 | A set of permissions | অনুমতির সমষ্টি | What a role is |
-| Add role | ভূমিকা যোগ করুন | |
-| Edit role | ভূমিকা সম্পাদনা | |
+| Add role | রোল যোগ করুন | |
+| Edit role | রোল সম্পাদনা | |
 | Description | বিবরণ | |
 | Everything | সবকিছু | All permissions |
 | None | নেই | No roles or permissions |
-| Your own role | নিজের ভূমিকা | |
+| Your own role | নিজের রোল | |
 | No access | অনুমতি নেই | |
 
 ### Permission names
@@ -55,7 +55,7 @@ Always nouns. A new one follows the same pattern: the thing, then দেখা, 
 | Add and edit employees | কর্মী যোগ ও সম্পাদনা |
 | Delete employees | কর্মী মোছা |
 | Manage users | ব্যবহারকারী পরিচালনা |
-| Manage roles | ভূমিকা পরিচালনা |
+| Manage roles | রোল পরিচালনা |
 
 ### Role names
 
@@ -176,10 +176,10 @@ want to rename them.
 | Page not found | পেজটি পাওয়া যায়নি |
 | Something went wrong | একটি সমস্যা হয়েছে |
 | You can only give permissions that you have yourself. | আপনি শুধু নিজের থাকা অনুমতিই দিতে পারবেন। |
-| You cannot change this role. | আপনি এই ভূমিকা পরিবর্তন করতে পারবেন না। |
-| The role {0} was saved. | {0} ভূমিকাটি সংরক্ষিত হয়েছে। |
-| The role {0} was deleted. | {0} ভূমিকাটি মুছে ফেলা হয়েছে। |
-| Another role already has this name. | এই নামে আরেকটি ভূমিকা আছে। |
+| You cannot change this role. | আপনি এই রোল পরিবর্তন করতে পারবেন না। |
+| The role {0} was saved. | {0} রোলটি সংরক্ষিত হয়েছে। |
+| The role {0} was deleted. | {0} রোলটি মুছে ফেলা হয়েছে। |
+| Another role already has this name. | এই নামে আরেকটি রোল আছে। |
 | This user no longer exists. | এই ব্যবহারকারী আর নেই। |
 | This is not your current password. | এটি আপনার বর্তমান পাসওয়ার্ড নয়। |
 | Your session has expired | আপনার সেশন শেষ হয়ে গেছে |
@@ -191,9 +191,9 @@ once the app uses it.
 
 | English | Bangla | Note |
 |---|---|---|
-| Role name | ভূমিকার নাম | The form only says নাম now |
-| Assign a role | ভূমিকা দিন | |
-| Remove a role | ভূমিকা সরান | Not মুছুন, which deletes the role itself |
+| Role name | রোলের নাম | The form only says নাম now |
+| Assign a role | রোল দিন | |
+| Remove a role | রোল সরান | Not মুছুন, which deletes the role itself |
 | Give permission | অনুমতি দিন | |
 | Withdraw permission | অনুমতি বাতিল করুন | |
 | Approve | অনুমোদন করুন | অনুমোদন is approval, অনুমতি is permission |
