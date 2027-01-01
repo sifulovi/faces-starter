@@ -1,0 +1,40 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.buttons']}</ui:define>
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.buttons']}" text="#{msg['samples.buttonsText']}"/>
+        <section class="panel">
+            <h2>#{msg['samples.severity']}</h2>
+            <div class="row-actions">
+                <p:commandButton type="button" value="#{msg['samples.primary']}"/>
+                <p:commandButton type="button" value="#{msg['samples.secondary']}" styleClass="p-button-secondary"/>
+                <p:commandButton type="button" value="#{msg['samples.success']}" styleClass="p-button-success"/>
+                <p:commandButton type="button" value="#{msg['samples.warning']}" styleClass="p-button-warning"/>
+                <p:commandButton type="button" value="#{msg['samples.danger']}" styleClass="p-button-danger"/>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>#{msg['samples.emphasis']}</h2>
+            <div class="row-actions">
+                <p:commandButton type="button" value="#{msg['samples.filled']}"/>
+                <p:commandButton type="button" value="#{msg['samples.outlined']}" styleClass="p-button-outlined"/>
+                <p:commandButton type="button" value="#{msg['samples.flat']}" styleClass="p-button-flat"/>
+                <p:commandButton type="button" value="#{msg['samples.disabled']}" disabled="true"/>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>#{msg['samples.icons']}</h2>
+            <div class="row-actions">
+                <p:commandButton type="button" value="#{msg['action.save']}" icon="pi pi-check"/>
+                <p:commandButton type="button" icon="pi pi-pencil" ariaLabel="#{msg['action.edit']}" title="#{msg['action.edit']}" styleClass="p-button-secondary p-button-outlined"/>
+                <p:commandButton type="button" icon="pi pi-trash" ariaLabel="#{msg['action.delete']}" title="#{msg['action.delete']}" styleClass="p-button-danger p-button-flat"/>
+            </div>
+        </section>
+    </ui:define>
+</ui:composition>

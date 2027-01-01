@@ -1,0 +1,11 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <h:form id="languageForm" styleClass="language-switch">
+        <h:commandLink id="language" styleClass="bar-button" lang="#{localeBean.language eq 'bn' ? 'en' : 'bn'}"
+                       action="#{localeBean.change(localeBean.language eq 'bn' ? 'en' : 'bn')}">
+            <i class="pi pi-globe" aria-hidden="true"></i>
+            <span>#{localeBean.language eq 'bn' ? 'English' : 'বাংলা'}</span>
+        </h:commandLink>
+    </h:form>
+</ui:composition>

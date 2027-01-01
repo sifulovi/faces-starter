@@ -1,0 +1,37 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.messages']}</ui:define>
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.messages']}" text="#{msg['samples.messagesText']}"/>
+        <section class="panel">
+            <h2>#{msg['samples.inPage']}</h2>
+            <div class="form-grid" style="grid-template-columns: 1fr">
+                <p:staticMessage severity="info" summary="#{msg['samples.infoText']}"/>
+                <p:staticMessage severity="success" summary="#{msg['samples.successText']}"/>
+                <p:staticMessage severity="warn" summary="#{msg['samples.warnText']}"/>
+                <p:staticMessage severity="error" summary="#{msg['samples.errorText']}"/>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>#{msg['samples.notification']}</h2>
+            <h:form id="form" styleClass="row-actions">
+                <p:commandButton id="info" value="#{msg['samples.showInfo']}" action="#{samples.notifyInfo}" process="@this"/>
+                <p:commandButton id="error" value="#{msg['samples.showError']}" action="#{samples.notifyError}" process="@this" styleClass="p-button-danger p-button-outlined"/>
+            </h:form>
+        </section>
+        <section class="panel">
+            <h2>#{msg['samples.tags']}</h2>
+            <div class="row-actions">
+                <ui:repeat value="#{options.statuses}" var="s">
+                    <p:tag value="#{msg['status.'.concat(s)]}" severity="#{s.severity}"/>
+                </ui:repeat>
+            </div>
+        </section>
+    </ui:define>
+</ui:composition>

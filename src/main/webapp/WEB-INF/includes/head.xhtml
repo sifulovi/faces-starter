@@ -1,0 +1,14 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="icon" type="image/svg+xml" href="#{resource['app:logo.svg']}"/>
+    <link rel="stylesheet" href="#{request.contextPath}/webjars/primeflex/4.0.0/primeflex.min.css"/>
+    <link rel="stylesheet" href="#{request.contextPath}/webjars/primeicons/7.0.0/primeicons.css"/>
+    <h:outputStylesheet library="app" name="css/fonts.css"/>
+    <h:outputStylesheet library="app" name="css/app.css"/>
+    <h:outputScript library="primefaces" name="jquery/jquery.js"/>
+    <h:outputScript library="primefaces" name="core.js"/>
+    <h:outputScript library="primefaces" name="locales/locale-#{localeBean.language}.js"/>
+</ui:composition>

@@ -1,0 +1,64 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.users']}</ui:define>
+
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.users']}" text="#{msg['user.listText']}">
+            <p:linkButton value="#{msg['user.add']}" icon="pi pi-plus" outcome="/admin/user"/>
+        </app:pageHeader>
+
+        <h:form id="form" styleClass="panel table-panel">
+            <p:dataTable id="table" value="#{users.all}" var="u" rowKey="#{u.id}" reflow="true"
+                         paginator="true" rows="10" paginatorPosition="bottom" paginatorAlwaysVisible="false">
+                <p:column headerText="#{msg['user.fullName']}" sortBy="#{u.fullName}">
+                    <div class="cell">
+                        <h:outputText value="#{u.fullName}"/>
+                        <span class="cell-sub">#{u.username}</span>
+                    </div>
+                </p:column>
+                <p:column headerText="#{msg['user.roles']}">
+                    <h:outputText value="#{empty u.roles ? msg['user.noRoles'] : users.roleNames(u)}"/>
+                </p:column>
+                <p:column headerText="#{msg['employee.status']}">
+                    <p:tag value="#{msg[not u.active ? 'user.inactiveStatus' : u.locked ? 'user.lockedStatus' : 'user.activeStatus']}"
+                           severity="#{not u.active ? 'secondary' : u.locked ? 'warning' : 'success'}"/>
+                </p:column>
+                <p:column headerText="#{msg['table.actions']}" styleClass="number" width="8rem">
+                    <span class="cell-actions">
+                        <p:linkButton icon="pi pi-pencil" outcome="/admin/user" rendered="#{users.canManage(u)}"
+                                      title="#{msg['action.edit']} #{u.fullName}" ariaLabel="#{msg['action.edit']} #{u.fullName}"
+                                      styleClass="p-button-secondary p-button-flat">
+                            <f:param name="id" value="#{u.id}"/>
+                        </p:linkButton>
+                        <p:commandButton id="reset" icon="pi pi-key" action="#{users.resetPassword(u)}"
+                                         rendered="#{users.canManage(u) and u.id ne user.id}"
+                                         process="@this" update="table :passwordForm" oncomplete="PF('passwordDialog').show()"
+                                         title="#{msg['action.reset']}: #{u.fullName}" ariaLabel="#{msg['action.reset']}: #{u.fullName}"
+                                         styleClass="p-button-secondary p-button-flat">
+                            <p:confirm header="#{msg['user.resetTitle']}" message="#{u.fullName}: #{msg['user.resetText']}"
+                                       yesButtonLabel="#{msg['action.reset']}"/>
+                        </p:commandButton>
+                    </span>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+
+        <p:dialog ref="passwordDialog" header="#{msg['user.temporaryTitle']}" modal="true" responsive="true"
+                  draggable="false" resizable="false" width="30rem">
+            <p:ajax event="close" listener="#{users.clearPassword}" process="@this" update=":passwordForm"/>
+            <h:form id="passwordForm">
+                <ui:fragment rendered="#{not empty users.temporaryPassword}">
+                    <p>#{users.passwordUser.fullName} (#{users.passwordUser.username})</p>
+                    <p class="secret">#{users.temporaryPassword}</p>
+                    <p>#{msg['user.temporaryText']}</p>
+                </ui:fragment>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,73 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.forms']}</ui:define>
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.forms']}" text="#{msg['samples.formsText']}"/>
+        <h:form id="form" styleClass="panel form">
+            <div class="form-grid">
+                <div class="form-field">
+                    <p:outputLabel for="text" value="#{msg['samples.text']}"/>
+                    <p:inputText id="text" value="#{samples.text}" required="true" label="#{msg['samples.text']}"/>
+                    <p:message for="text"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="person" value="#{msg['samples.autocomplete']}"/>
+                    <p:autoComplete id="person" completeMethod="#{samples.complete}"/>
+                    <small class="form-help">#{msg['samples.autocompleteHelp']}</small>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="amount" value="#{msg['samples.amount']}"/>
+                    <p:inputNumber id="amount" value="#{samples.amount}" symbol="৳" decimalSeparator="." thousandSeparator=","/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="quantity" value="#{msg['samples.quantity']}"/>
+                    <p:spinner id="quantity" value="#{samples.quantity}" min="0" max="100"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="date" value="#{msg['samples.date']}"/>
+                    <p:datePicker id="date" value="#{samples.date}" pattern="dd/MM/yyyy" showIcon="true" placeholder="dd/mm/yyyy"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="one" value="#{msg['samples.one']}"/>
+                    <p:selectOneMenu id="one" value="#{samples.department}">
+                        <f:selectItem itemLabel="#{msg['action.choose']}" itemValue="#{null}"/>
+                        <f:selectItems value="#{options.departments}" var="d" itemValue="#{d}" itemLabel="#{msg['department.'.concat(d)]}"/>
+                    </p:selectOneMenu>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="many" value="#{msg['samples.many']}"/>
+                    <p:selectCheckboxMenu id="many" value="#{samples.departments}" label="#{msg['action.choose']}" multiple="true">
+                        <f:selectItems value="#{options.departments}" var="d" itemValue="#{d}" itemLabel="#{msg['department.'.concat(d)]}"/>
+                    </p:selectCheckboxMenu>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="radio" value="#{msg['employee.status']}"/>
+                    <p:selectOneRadio id="radio" value="#{samples.status}" layout="pageDirection">
+                        <f:selectItems value="#{options.statuses}" var="s" itemValue="#{s}" itemLabel="#{msg['status.'.concat(s)]}"/>
+                    </p:selectOneRadio>
+                </div>
+                <div class="form-field wide">
+                    <p:outputLabel for="notes" value="#{msg['samples.notes']}"/>
+                    <p:inputTextarea id="notes" value="#{samples.notes}" rows="3" maxlength="300"/>
+                </div>
+                <div class="check">
+                    <p:toggleSwitch id="enabled" value="#{samples.enabled}"/>
+                    <p:outputLabel for="enabled" value="#{msg['samples.switch']}"/>
+                </div>
+                <div class="check">
+                    <p:selectBooleanCheckbox id="agreed" value="#{samples.agreed}"/>
+                    <p:outputLabel for="agreed" value="#{msg['samples.checkbox']}"/>
+                </div>
+            </div>
+            <div class="form-actions">
+                <p:commandButton id="submit" value="#{msg['action.submit']}" action="#{samples.submit}" update="@form"/>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

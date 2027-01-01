@@ -1,0 +1,10 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets">
+    <header class="page-header">
+        <div>
+            <h1>#{title}</h1>
+            <ui:fragment rendered="#{not empty text}"><p>#{text}</p></ui:fragment>
+        </div>
+        <div class="page-actions"><ui:insert/></div>
+    </header>
+</ui:composition>

@@ -1,0 +1,40 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.tables']}</ui:define>
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.tables']}" text="#{msg['samples.tablesText']}"/>
+        <h:form id="form">
+            <section class="panel table-panel">
+                <h2>#{msg['samples.tableSort']}</h2>
+                <p:dataTable id="sortable" value="#{samples.employees}" var="e" rowKey="#{e.id}" reflow="true"
+                             paginator="true" rows="5" paginatorPosition="bottom" stripedRows="true"
+                             selectionMode="single" selection="#{samples.selected}">
+                    <p:ajax event="rowSelect" update=":form:selected"/>
+                    <p:column headerText="#{msg['employee.name']}" sortBy="#{e.name}"><h:outputText value="#{e.name}"/></p:column>
+                    <p:column headerText="#{msg['employee.designation']}" sortBy="#{e.designation}"><h:outputText value="#{e.designation}"/></p:column>
+                    <p:column headerText="#{msg['employee.salary']}" sortBy="#{e.salary}" styleClass="number"><h:outputText value="#{fmt.money(e.salary)}"/></p:column>
+                </p:dataTable>
+                <p:outputPanel id="selected" style="padding: 1rem 1.25rem">
+                    #{empty samples.selected ? msg['samples.selectRow'] : samples.selected.email}
+                </p:outputPanel>
+            </section>
+            <section class="panel table-panel">
+                <h2>#{msg['samples.tableWide']}</h2>
+                <p:dataTable id="wide" value="#{samples.employees}" var="e" rows="4" scrollable="true"
+                             size="small" showGridlines="true" tableStyle="min-width: 60rem">
+                    <p:column headerText="#{msg['employee.name']}">#{e.name}</p:column>
+                    <p:column headerText="#{msg['employee.email']}">#{e.email}</p:column>
+                    <p:column headerText="#{msg['employee.phone']}">#{e.phone}</p:column>
+                    <p:column headerText="#{msg['employee.department']}">#{msg['department.'.concat(e.department)]}</p:column>
+                    <p:column headerText="#{msg['employee.joiningDate']}">#{fmt.date(e.joiningDate)}</p:column>
+                </p:dataTable>
+            </section>
+        </h:form>
+    </ui:define>
+</ui:composition>

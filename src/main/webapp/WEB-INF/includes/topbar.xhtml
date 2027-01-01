@@ -1,0 +1,37 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter">
+    <header class="topbar">
+        <button type="button" class="bar-button" data-sidebar-toggle="true" aria-controls="sidebar"
+                aria-label="#{msg['nav.toggle']}" title="#{msg['nav.toggle']}">
+            <i class="pi pi-bars" aria-hidden="true"></i>
+        </button>
+
+        <div class="topbar-end">
+            <app:languageSwitch/>
+            <button type="button" class="bar-button" data-scheme-toggle="true"
+                    aria-label="#{msg['theme.scheme']}" title="#{msg['theme.scheme']}">
+                <i class="pi pi-moon" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="bar-button" data-tc-toggle="themeConfigurator"
+                    aria-controls="themeConfigurator_panel"
+                    aria-label="#{msg['theme.open']}" title="#{msg['theme.open']}">
+                <i class="pi pi-palette" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="userButton" class="bar-button user-button" aria-haspopup="menu"
+                    aria-label="#{msg['user.menu']}">
+                <i class="pi pi-user" aria-hidden="true"></i>
+                <span>#{user.fullName}</span>
+            </button>
+            <h:form id="userForm">
+                <p:menu id="userMenu" overlay="true" trigger="@(#userButton)" my="right top" at="right bottom">
+                    <p:menuitem value="#{msg['nav.theme']}" icon="pi pi-palette" outcome="/settings/theme"/>
+                    <p:menuitem value="#{msg['account.changePassword']}" icon="pi pi-key" outcome="/account/password"/>
+                    <p:menuitem value="#{msg['user.signOut']}" icon="pi pi-sign-out" action="#{account.signOut}" ajax="false"/>
+                </p:menu>
+            </h:form>
+        </div>
+    </header>
+</ui:composition>

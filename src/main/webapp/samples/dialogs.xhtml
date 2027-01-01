@@ -1,0 +1,35 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.dialogs']}</ui:define>
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.dialogs']}" text="#{msg['samples.dialogsText']}"/>
+        <section class="panel">
+            <h:form id="form" styleClass="row-actions">
+                <p:commandButton id="openDialog" type="button" value="#{msg['samples.openDialog']}" onclick="PF('sampleDialog').show()"/>
+                <p:commandButton id="openSide" type="button" value="#{msg['samples.openSide']}" onclick="PF('samplePanel').show()" styleClass="p-button-secondary p-button-outlined"/>
+                <p:commandButton id="confirm" value="#{msg['samples.confirm']}" action="#{samples.submit}" process="@this" styleClass="p-button-danger p-button-outlined">
+                    <p:confirm header="#{msg['employee.deleteTitle']}" message="#{msg['samples.confirmText']}"/>
+                </p:commandButton>
+            </h:form>
+        </section>
+
+        <p:dialog ref="sampleDialog" header="#{msg['samples.dialogTitle']}" modal="true" responsive="true"
+                  draggable="false" resizable="false" width="30rem" closeOnEscape="true">
+            <p>#{msg['samples.dialogText']}</p>
+            <f:facet name="footer">
+                <p:commandButton type="button" value="#{msg['action.close']}" onclick="PF('sampleDialog').hide()"/>
+            </f:facet>
+        </p:dialog>
+
+        <p:sidebar ref="samplePanel" position="right" style="width: min(24rem, 100vw)">
+            <h2>#{msg['samples.openSide']}</h2>
+            <p>#{msg['samples.sideText']}</p>
+        </p:sidebar>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="https://jakarta.ee/xml/ns/jakartaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_1.xsd"
+              version="4.1">
+    <application>
+        <locale-config>
+            <default-locale>en</default-locale>
+            <supported-locale>bn</supported-locale>
+        </locale-config>
+        <!-- Interface text: #{msg['key']} -->
+        <resource-bundle>
+            <base-name>com.sio.starter.i18n.messages</base-name>
+            <var>msg</var>
+        </resource-bundle>
+        <!-- Overrides for the built-in validation and conversion messages. -->
+        <message-bundle>com.sio.starter.i18n.faces</message-bundle>
+    </application>
+    <factory>
+        <!-- Handles errors and expired sessions during Ajax requests. -->
+        <exception-handler-factory>org.primefaces.application.exceptionhandler.PrimeExceptionHandlerFactory</exception-handler-factory>
+    </factory>
+</faces-config>

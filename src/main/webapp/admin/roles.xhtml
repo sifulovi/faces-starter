@@ -1,0 +1,47 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.roles']}</ui:define>
+
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.roles']}" text="#{msg['role.listText']}">
+            <p:linkButton value="#{msg['role.add']}" icon="pi pi-plus" outcome="/admin/role"/>
+        </app:pageHeader>
+
+        <h:form id="form" styleClass="panel table-panel">
+            <p:dataTable id="table" value="#{roles.all}" var="r" rowKey="#{r.role.id}" reflow="true">
+                <p:column headerText="#{msg['role.name']}">
+                    <div class="cell">
+                        <h:outputText value="#{r.role.name}"/>
+                        <span class="cell-sub">#{r.role.description}</span>
+                    </div>
+                </p:column>
+                <p:column headerText="#{msg['role.permissions']}" width="40%">
+                    <div class="cell"><h:outputText value="#{empty r.permissions ? msg['user.noRoles'] : r.permissions}"/></div>
+                </p:column>
+                <p:column headerText="#{msg['role.users']}" styleClass="number" width="6.5rem">
+                    <h:outputText value="#{fmt.number(r.users)}"/>
+                </p:column>
+                <p:column headerText="#{msg['table.actions']}" styleClass="number" width="8rem">
+                    <span class="cell-actions">
+                        <p:linkButton icon="pi pi-pencil" outcome="/admin/role" rendered="#{r.editable}"
+                                      title="#{msg['action.edit']} #{r.role.name}" ariaLabel="#{msg['action.edit']} #{r.role.name}"
+                                      styleClass="p-button-secondary p-button-flat">
+                            <f:param name="id" value="#{r.role.id}"/>
+                        </p:linkButton>
+                        <p:commandButton id="delete" icon="pi pi-trash" action="#{roles.delete(r.role)}" rendered="#{r.editable}"
+                                         process="@this" update="table" title="#{msg['action.delete']} #{r.role.name}"
+                                         ariaLabel="#{msg['action.delete']} #{r.role.name}" styleClass="p-button-danger p-button-flat">
+                            <p:confirm header="#{msg['employee.deleteTitle']}" message="#{r.role.name}: #{msg['employee.deleteText']}"/>
+                        </p:commandButton>
+                    </span>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

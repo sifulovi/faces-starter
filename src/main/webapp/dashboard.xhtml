@@ -1,0 +1,76 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.dashboard']}</ui:define>
+    <ui:define name="head">
+        <h:outputScript library="app" name="js/charts.js"/>
+    </ui:define>
+
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.dashboard']}" text="#{user.can('employee.view') ? msg['dashboard.text'] : msg['dashboard.noAccess']}">
+            <p:linkButton value="#{msg['employee.viewAll']}" outcome="/employees/list" rendered="#{user.can('employee.view')}"
+                          styleClass="p-button-secondary p-button-outlined"/>
+            <p:linkButton value="#{msg['employee.add']}" icon="pi pi-plus" outcome="/employees/form"
+                          rendered="#{user.can('employee.edit')}"/>
+        </app:pageHeader>
+
+        <ui:fragment rendered="#{user.can('employee.view')}">
+        <dl class="panel figures">
+            <div><dt>#{msg['dashboard.employees']}</dt><dd>#{fmt.number(dashboard.headcount)}</dd></div>
+            <div><dt>#{msg['dashboard.payroll']}</dt><dd>#{fmt.money(dashboard.monthlyPayroll)}</dd></div>
+            <div><dt>#{msg['dashboard.onLeave']}</dt><dd>#{fmt.number(dashboard.onLeave)}</dd></div>
+            <div><dt>#{msg['dashboard.joined']}</dt><dd>#{fmt.number(dashboard.joinedLast90Days)}</dd></div>
+        </dl>
+
+        <div class="dashboard-charts">
+            <section class="panel">
+                <h2>#{msg['dashboard.byDepartment']}</h2>
+                <div class="chart" role="img" aria-label="#{msg['dashboard.byDepartment']}">
+                    <p:chart value="#{dashboard.departmentChart}" extender="starterChart"/>
+                </div>
+                <details class="chart-data">
+                    <summary>#{msg['dashboard.showTable']}</summary>
+                    <table>
+                        <ui:repeat value="#{dashboard.byDepartment}" var="point">
+                            <tr><th scope="row">#{point.label}</th><td>#{fmt.number(point.value)}</td></tr>
+                        </ui:repeat>
+                    </table>
+                </details>
+            </section>
+            <section class="panel">
+                <h2>#{msg['dashboard.byYear']}</h2>
+                <div class="chart" role="img" aria-label="#{msg['dashboard.byYear']}">
+                    <p:chart value="#{dashboard.yearChart}" extender="starterChart"/>
+                </div>
+                <details class="chart-data">
+                    <summary>#{msg['dashboard.showTable']}</summary>
+                    <table>
+                        <ui:repeat value="#{dashboard.byYear}" var="point">
+                            <tr><th scope="row">#{point.label}</th><td>#{fmt.number(point.value)}</td></tr>
+                        </ui:repeat>
+                    </table>
+                </details>
+            </section>
+        </div>
+
+        <section class="panel table-panel">
+            <h2>#{msg['dashboard.newest']}</h2>
+            <h:form id="newestForm">
+                <p:dataTable id="newest" value="#{dashboard.newest}" var="e" reflow="true">
+                    <p:column headerText="#{msg['employee.name']}">
+                        <h:link outcome="/employees/form" value="#{e.name}" disabled="#{not user.can('employee.edit')}"><f:param name="id" value="#{e.id}"/></h:link>
+                    </p:column>
+                    <p:column headerText="#{msg['employee.department']}">#{msg['department.'.concat(e.department)]}</p:column>
+                    <p:column headerText="#{msg['employee.designation']}">#{e.designation}</p:column>
+                    <p:column headerText="#{msg['employee.joiningDate']}">#{fmt.date(e.joiningDate)}</p:column>
+                </p:dataTable>
+            </h:form>
+        </section>
+        </ui:fragment>
+    </ui:define>
+</ui:composition>

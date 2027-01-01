@@ -1,0 +1,18 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/plain.xhtml">
+
+    <!-- Parameter: key, the message prefix below "error.". -->
+    <ui:define name="title">#{msg['error.'.concat(key).concat('.title')]}</ui:define>
+    <ui:define name="content">
+        <section class="error-page">
+            <ui:fragment rendered="#{not empty code}"><p class="error-code">#{code}</p></ui:fragment>
+            <h1>#{msg['error.'.concat(key).concat('.title')]}</h1>
+            <p>#{msg['error.'.concat(key).concat('.text')]}</p>
+            <h:link outcome="#{key eq 'expired' ? '/login' : '/dashboard'}" styleClass="link-button">
+                #{msg[key eq 'expired' ? 'error.signIn' : 'error.home']}
+            </h:link>
+        </section>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces"
+      xmlns:pc="jakarta.faces.composite/primefaces"
+      lang="#{localeBean.language}" dir="#{p:dir()}">
+
+<!-- Pages with the sidebar and top bar. Define "title" and "content", and "metadata" for request parameters. -->
+<f:view locale="#{localeBean.locale}">
+    <ui:insert name="metadata"/>
+    <h:head>
+        <title><ui:insert name="title"/> | #{msg['app.name']}</title>
+        <ui:include src="/WEB-INF/includes/head.xhtml"/>
+        <!-- Before the first paint, so a collapsed sidebar does not jump. -->
+        <script src="#{resource['app:js/shell.js']}" data-p-no-move="true"></script>
+        <ui:insert name="head"/>
+    </h:head>
+
+    <h:body styleClass="shell">
+        <a class="skip-link" href="#content">#{msg['app.skip']}</a>
+
+        <ui:include src="/WEB-INF/includes/sidebar.xhtml"/>
+        <div class="sidebar-backdrop" data-sidebar-close="true"></div>
+
+        <div class="shell-main">
+            <ui:include src="/WEB-INF/includes/topbar.xhtml"/>
+            <main id="content" class="content" tabindex="-1">
+                <ui:insert name="content"/>
+            </main>
+        </div>
+
+        <p:growl id="growl" globalOnly="true" life="5000"><p:autoUpdate/></p:growl>
+
+        <!-- Used by p:confirm on any page. -->
+        <p:confirmDialog global="true" responsive="true" width="26rem">
+            <p:commandButton value="#{msg['action.cancel']}" type="button"
+                             styleClass="p-confirmdialog-no p-button-secondary p-button-flat"/>
+            <p:commandButton value="#{msg['action.delete']}" type="button"
+                             styleClass="p-confirmdialog-yes p-button-danger"/>
+        </p:confirmDialog>
+
+        <!-- Opened by the palette button of the top bar. -->
+        <h:form id="themeForm" prependId="false">
+            <pc:themeConfigurator id="themeConfigurator"/>
+        </h:form>
+    </h:body>
+</f:view>
+</html>

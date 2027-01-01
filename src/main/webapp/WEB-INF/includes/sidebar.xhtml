@@ -1,0 +1,48 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:pt="jakarta.faces.passthrough">
+    <aside id="sidebar" class="sidebar">
+        <h:link outcome="/dashboard" styleClass="brand" title="#{msg['app.name']}">
+            <img src="#{resource['app:logo.svg']}" alt="" width="28" height="28"/>
+            <span>#{msg['app.name']}</span>
+        </h:link>
+
+        <nav aria-label="#{msg['nav.label']}">
+            <ul class="nav">
+                <ui:repeat value="#{navigation.items}" var="item">
+                    <ui:fragment rendered="#{item.isVisible(user)}"><li>
+                        <ui:fragment rendered="#{not item.isGroup()}">
+                            <h:link outcome="#{item.page}" title="#{msg[item.key]}"
+                                    styleClass="nav-item #{item.isCurrent(view.viewId) ? 'current' : ''}"
+                                    pt:aria-current="#{item.isCurrent(view.viewId) ? 'page' : null}">
+                                <i class="pi #{item.icon}" aria-hidden="true"></i>
+                                <span>#{msg[item.key]}</span>
+                            </h:link>
+                        </ui:fragment>
+                        <ui:fragment rendered="#{item.isGroup()}">
+                            <button type="button" title="#{msg[item.key]}" data-nav-group="true"
+                                    class="nav-item #{item.isCurrent(view.viewId) ? 'contains-current' : ''}"
+                                    aria-expanded="#{item.isCurrent(view.viewId)}">
+                                <i class="pi #{item.icon}" aria-hidden="true"></i>
+                                <span>#{msg[item.key]}</span>
+                                <i class="pi pi-chevron-down nav-arrow" aria-hidden="true"></i>
+                            </button>
+                            <ul class="nav-children">
+                                <ui:repeat value="#{item.children}" var="child">
+                                    <ui:fragment rendered="#{child.isVisible(user)}"><li>
+                                        <h:link outcome="#{child.page}"
+                                                styleClass="nav-item #{child.isCurrent(view.viewId) ? 'current' : ''}"
+                                                pt:aria-current="#{child.isCurrent(view.viewId) ? 'page' : null}">
+                                            <span>#{msg[child.key]}</span>
+                                        </h:link>
+                                    </li></ui:fragment>
+                                </ui:repeat>
+                            </ul>
+                        </ui:fragment>
+                    </li></ui:fragment>
+                </ui:repeat>
+            </ul>
+        </nav>
+    </aside>
+</ui:composition>

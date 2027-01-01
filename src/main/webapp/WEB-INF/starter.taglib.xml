@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<facelet-taglib xmlns="https://jakarta.ee/xml/ns/jakartaee"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facelettaglibrary_4_1.xsd"
+                version="4.1">
+    <namespace>starter</namespace>
+    <tag>
+        <description>Page heading with an optional description; the body holds the page's buttons.</description>
+        <tag-name>pageHeader</tag-name>
+        <source>tags/pageHeader.xhtml</source>
+        <attribute><name>title</name><required>true</required><type>java.lang.String</type></attribute>
+        <attribute><name>text</name><required>false</required><type>java.lang.String</type></attribute>
+    </tag>
+    <tag>
+        <description>English / Bangla switch.</description>
+        <tag-name>languageSwitch</tag-name>
+        <source>tags/languageSwitch.xhtml</source>
+    </tag>
+</facelet-taglib>

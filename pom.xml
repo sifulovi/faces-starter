@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.sio</groupId>
+    <artifactId>faces-starter</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <jakartaee.version>11.0.0</jakartaee.version>
+        <!-- Pre-release: move to 17.0.0 once it is on Maven Central. -->
+        <primefaces.version>17.0.0-M3</primefaces.version>
+        <primeflex.version>4.0.0</primeflex.version>
+        <primeicons.version>7.0.0</primeicons.version>
+        <flyway.version>13.15.0</flyway.version>
+        <postgresql.version>42.7.15</postgresql.version>
+        <glassfish.version>8.0.5</glassfish.version>
+        <http.port>8080</http.port>
+
+        <!-- Local development database, used by cargo:run. Override with -Ddb.url=... or in ~/.m2/settings.xml. -->
+        <db.url>jdbc:postgresql://localhost:5432/faces_starter</db.url>
+        <db.user>faces_starter</db.user>
+        <db.password>faces_starter</db.password>
+
+        <!-- Written into web.xml; the prod profile switches them. -->
+        <faces.stage>Development</faces.stage>
+        <sample.data>true</sample.data>
+        <!-- true sends the session cookie over HTTPS only. -->
+        <cookie.secure>false</cookie.secure>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>${jakartaee.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.primefaces</groupId>
+            <artifactId>primefaces</artifactId>
+            <version>${primefaces.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+            <version>${flyway.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <version>${flyway.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- Belongs to the server, which owns the connection pool. -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- CSS and icon font only, served from /webjars. -->
+        <dependency>
+            <groupId>org.webjars.npm</groupId>
+            <artifactId>primeflex</artifactId>
+            <version>${primeflex.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.webjars.npm</groupId>
+            <artifactId>primeicons</artifactId>
+            <version>${primeicons.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>faces-starter</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <filteringDeploymentDescriptors>true</filteringDeploymentDescriptors>
+                </configuration>
+            </plugin>
+            <!-- mvn package cargo:run downloads GlassFish, starts it and deploys the application. -->
+            <plugin>
+                <groupId>org.codehaus.cargo</groupId>
+                <artifactId>cargo-maven3-plugin</artifactId>
+                <version>1.10.30</version>
+                <configuration>
+                    <container>
+                        <containerId>glassfish8x</containerId>
+                        <artifactInstaller>
+                            <groupId>org.glassfish.main.distributions</groupId>
+                            <artifactId>glassfish</artifactId>
+                            <version>${glassfish.version}</version>
+                        </artifactInstaller>
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.postgresql</groupId>
+                                <artifactId>postgresql</artifactId>
+                            </dependency>
+                        </dependencies>
+                    </container>
+                    <configuration>
+                        <properties>
+                            <cargo.servlet.port>${http.port}</cargo.servlet.port>
+                            <!-- The connection pool the application looks up. -->
+                            <cargo.datasource.datasource.starter>
+                                cargo.datasource.jndi=jdbc/starter|
+                                cargo.datasource.type=javax.sql.DataSource|
+                                cargo.datasource.driver=org.postgresql.ds.PGSimpleDataSource|
+                                cargo.datasource.url=${db.url}|
+                                cargo.datasource.username=${db.user}|
+                                cargo.datasource.password=${db.password}
+                            </cargo.datasource.datasource.starter>
+                        </properties>
+                    </configuration>
+                    <deployables>
+                        <deployable>
+                            <properties>
+                                <context>/</context>
+                            </properties>
+                        </deployable>
+                    </deployables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <faces.stage>Production</faces.stage>
+                <sample.data>false</sample.data>
+                <cookie.secure>true</cookie.secure>
+            </properties>
+        </profile>
+    </profiles>
+</project>

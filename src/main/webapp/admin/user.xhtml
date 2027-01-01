@@ -1,0 +1,65 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="id" value="#{userForm.id}"/>
+            <f:viewAction action="#{userForm.load}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="title">#{msg[userForm.new ? 'user.add' : 'user.edit']}</ui:define>
+
+    <ui:define name="content">
+        <app:pageHeader title="#{msg[userForm.new ? 'user.add' : 'user.edit']}"
+                        text="#{userForm.new ? msg['employee.addText'] : userForm.user.fullName}"/>
+
+        <h:form id="form" styleClass="panel form">
+            <ui:fragment rendered="#{empty userForm.temporaryPassword}">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <p:outputLabel for="fullName" value="#{msg['user.fullName']}"/>
+                        <p:inputText id="fullName" value="#{userForm.user.fullName}" required="true" maxlength="100"
+                                     label="#{msg['user.fullName']}" autocomplete="off"/>
+                        <p:message for="fullName"/>
+                    </div>
+                    <div class="form-field">
+                        <p:outputLabel for="username" value="#{msg['user.username']}"/>
+                        <p:inputText id="username" value="#{userForm.user.username}" required="true" maxlength="60"
+                                     label="#{msg['user.username']}" autocomplete="off"/>
+                        <p:message for="username"/>
+                    </div>
+                    <div class="form-field wide">
+                        <p:outputLabel for="roles" value="#{msg['user.roles']}"/>
+                        <p:selectManyCheckbox id="roles" value="#{userForm.roleIds}" layout="pageDirection" disabled="#{userForm.self}">
+                            <f:selectItems value="#{userForm.roles}" var="r" itemValue="#{r.id}" itemLabel="#{r.name}"/>
+                        </p:selectManyCheckbox>
+                    </div>
+                    <h:panelGroup layout="block" styleClass="check wide" rendered="#{not userForm.new}">
+                        <p:toggleSwitch id="active" value="#{userForm.user.active}" disabled="#{userForm.self}"/>
+                        <p:outputLabel for="active" value="#{msg['user.active']}"/>
+                    </h:panelGroup>
+                    <h:panelGroup layout="block" styleClass="form-help wide" rendered="#{userForm.self}">#{msg['user.self']}</h:panelGroup>
+                </div>
+                <div class="form-actions">
+                    <p:commandButton id="save" value="#{msg['action.save']}" action="#{userForm.save}" update="@form"/>
+                    <p:linkButton value="#{msg['action.cancel']}" outcome="/admin/users" styleClass="p-button-secondary p-button-flat"/>
+                </div>
+            </ui:fragment>
+            <ui:fragment rendered="#{not empty userForm.temporaryPassword}">
+                <h2>#{msg['user.temporaryTitle']}</h2>
+                <p>#{userForm.user.fullName} (#{userForm.user.username})</p>
+                <p class="secret">#{userForm.temporaryPassword}</p>
+                <p>#{msg['user.temporaryText']}</p>
+                <div class="form-actions">
+                    <p:linkButton value="#{msg['user.backToList']}" outcome="/admin/users"/>
+                </div>
+            </ui:fragment>
+        </h:form>
+    </ui:define>
+</ui:composition>

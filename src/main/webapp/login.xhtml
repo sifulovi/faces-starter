@@ -1,0 +1,41 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/plain.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="continue" value="#{login.continued}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="title">#{msg['login.title']}</ui:define>
+
+    <ui:define name="content">
+        <section class="panel login">
+            <h1>#{msg['login.title']}</h1>
+            <h:form id="form" styleClass="stack">
+                <p:messages id="messages" globalOnly="true" showSummary="true" showDetail="false"/>
+                <p:staticMessage severity="success" summary="#{msg['login.changed']}"
+                                 rendered="#{param.changed eq 'true' and not facesContext.postback}"/>
+                <div class="form-field">
+                    <p:outputLabel for="username" value="#{msg['login.username']}"/>
+                    <p:inputText id="username" value="#{login.username}" required="true" maxlength="60"
+                                 label="#{msg['login.username']}" autocomplete="username"/>
+                    <p:message for="username"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="password" value="#{msg['login.password']}"/>
+                    <p:password id="password" value="#{login.password}" required="true" toggleMask="true"
+                                label="#{msg['login.password']}" autocomplete="current-password"/>
+                    <p:message for="password"/>
+                </div>
+                <!-- Not Ajax: Jakarta Security answers with a redirect. -->
+                <p:commandButton id="signIn" value="#{msg['login.submit']}" action="#{login.signIn}" ajax="false"/>
+            </h:form>
+        </section>
+    </ui:define>
+</ui:composition>

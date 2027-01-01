@@ -1,0 +1,41 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.theme']}</ui:define>
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.theme']}" text="#{msg['theme.text']}"/>
+        <div class="grid">
+            <div class="col-12 xl:col-5">
+                <h:form id="inlineThemeForm" prependId="false">
+                    <pc:themeConfigurator xmlns:pc="jakarta.faces.composite/primefaces" id="inlineTheme" mode="inline"/>
+                </h:form>
+            </div>
+            <div class="col-12 xl:col-7">
+                <section class="panel">
+                    <h2>#{msg['theme.preview']}</h2>
+                    <h:form id="preview" styleClass="form-grid">
+                        <div class="form-field">
+                            <p:outputLabel for="text" value="#{msg['samples.text']}"/>
+                            <p:inputText id="text" value="#{samples.text}"/>
+                        </div>
+                        <div class="form-field">
+                            <p:outputLabel for="date" value="#{msg['samples.date']}"/>
+                            <p:datePicker id="date" value="#{samples.date}" pattern="dd/MM/yyyy" showIcon="true"/>
+                        </div>
+                        <div class="row-actions wide">
+                            <p:commandButton type="button" value="#{msg['action.save']}"/>
+                            <p:commandButton type="button" value="#{msg['action.cancel']}" styleClass="p-button-secondary p-button-outlined"/>
+                            <p:tag value="#{msg['status.ACTIVE']}" severity="success"/>
+                            <p:tag value="#{msg['status.ON_LEAVE']}" severity="warning"/>
+                        </div>
+                    </h:form>
+                </section>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

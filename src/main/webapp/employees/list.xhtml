@@ -1,0 +1,87 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.employees']}</ui:define>
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.employees']}" text="#{msg['employee.listText']}">
+            <p:linkButton value="#{msg['employee.add']}" icon="pi pi-plus" outcome="/employees/form"
+                          rendered="#{user.can('employee.edit')}"/>
+        </app:pageHeader>
+
+        <h:form id="form" styleClass="panel table-panel">
+            <p:outputPanel id="filters" styleClass="filters">
+                <p:inputText id="search" value="#{employeeList.filter.text}" type="search"
+                             placeholder="#{msg['employee.search']}" aria-label="#{msg['employee.search']}">
+                    <p:ajax event="input" delay="300" process="@this" update="table"/>
+                </p:inputText>
+                <p:selectOneMenu id="department" value="#{employeeList.filter.department}"
+                                 ariaLabel="#{msg['employee.department']}">
+                    <f:selectItem itemLabel="#{msg['employee.allDepartments']}" itemValue="#{null}"/>
+                    <f:selectItems value="#{options.departments}" var="d" itemValue="#{d}"
+                                   itemLabel="#{msg['department.'.concat(d)]}"/>
+                    <p:ajax process="@this" update="table"/>
+                </p:selectOneMenu>
+                <p:selectOneMenu id="status" value="#{employeeList.filter.status}" ariaLabel="#{msg['employee.status']}">
+                    <f:selectItem itemLabel="#{msg['employee.allStatuses']}" itemValue="#{null}"/>
+                    <f:selectItems value="#{options.statuses}" var="s" itemValue="#{s}"
+                                   itemLabel="#{msg['status.'.concat(s)]}"/>
+                    <p:ajax process="@this" update="table"/>
+                </p:selectOneMenu>
+                <p:commandButton value="#{msg['action.clear']}" action="#{employeeList.clearFilter}"
+                                 process="@this" update="filters table" resetValues="true"
+                                 styleClass="p-button-secondary p-button-flat"/>
+            </p:outputPanel>
+
+            <p:dataTable id="table" value="#{employeeList.employees}" var="e" lazy="true" rowKey="#{e.id}"
+                         paginator="true" rows="10" paginatorPosition="bottom" reflow="true"
+                         paginatorTemplate="{CurrentPageReport} {PreviousPageLink} {PageLinks} {NextPageLink}"
+                         currentPageReportTemplate="#{msg['table.report']}" pageLinks="3"
+                         emptyMessage="#{msg['employee.empty']}">
+                <p:column headerText="#{msg['employee.name']}" sortBy="#{e.name}" width="28%">
+                    <div class="cell">
+                        <h:link outcome="/employees/form" value="#{e.name}" disabled="#{not user.can('employee.edit')}"><f:param name="id" value="#{e.id}"/></h:link>
+                        <span class="cell-sub">#{e.email}</span>
+                    </div>
+                </p:column>
+                <p:column headerText="#{msg['employee.department']}" sortBy="#{e.department}">
+                    <div class="cell">
+                        <h:outputText value="#{msg['department.'.concat(e.department)]}"/>
+                        <span class="cell-sub">#{e.designation}</span>
+                    </div>
+                </p:column>
+                <p:column headerText="#{msg['employee.joiningDate']}" sortBy="#{e.joiningDate}">
+                    <h:outputText value="#{fmt.date(e.joiningDate)}"/>
+                </p:column>
+                <p:column headerText="#{msg['employee.salary']}" sortBy="#{e.salary}" styleClass="number">
+                    <h:outputText value="#{fmt.money(e.salary)}"/>
+                </p:column>
+                <p:column headerText="#{msg['employee.status']}" sortBy="#{e.status}">
+                    <p:tag value="#{msg['status.'.concat(e.status)]}" severity="#{e.status.severity}"/>
+                </p:column>
+                <p:column headerText="#{msg['table.actions']}" styleClass="number" width="8rem"
+                          rendered="#{user.can('employee.edit') or user.can('employee.delete')}">
+                    <span class="cell-actions">
+                        <p:linkButton icon="pi pi-pencil" outcome="/employees/form" rendered="#{user.can('employee.edit')}"
+                                      title="#{msg['action.edit']} #{e.name}"
+                                      ariaLabel="#{msg['action.edit']} #{e.name}"
+                                      styleClass="p-button-secondary p-button-flat">
+                            <f:param name="id" value="#{e.id}"/>
+                        </p:linkButton>
+                        <p:commandButton id="delete" icon="pi pi-trash" rendered="#{user.can('employee.delete')}"
+                                         action="#{employeeList.delete(e)}"
+                                         process="@this" update="table" title="#{msg['action.delete']} #{e.name}"
+                                         ariaLabel="#{msg['action.delete']} #{e.name}"
+                                         styleClass="p-button-danger p-button-flat">
+                            <p:confirm header="#{msg['employee.deleteTitle']}" message="#{e.name}: #{msg['employee.deleteText']}"/>
+                        </p:commandButton>
+                    </span>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

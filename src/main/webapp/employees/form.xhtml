@@ -1,0 +1,90 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="id" value="#{employeeForm.id}"/>
+            <f:viewAction action="#{employeeForm.load}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="title">#{msg[employeeForm.new ? 'employee.add' : 'employee.edit']}</ui:define>
+
+    <ui:define name="content">
+        <app:pageHeader title="#{msg[employeeForm.new ? 'employee.add' : 'employee.edit']}"
+                        text="#{employeeForm.new ? msg['employee.addText'] : employeeForm.employee.name}"/>
+
+        <h:form id="form" styleClass="panel form">
+            <div class="form-grid">
+                <div class="form-field">
+                    <p:outputLabel for="name" value="#{msg['employee.name']}"/>
+                    <p:inputText id="name" value="#{employeeForm.employee.name}" required="true" maxlength="100"
+                                 label="#{msg['employee.name']}" autocomplete="off"/>
+                    <p:message for="name"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="email" value="#{msg['employee.email']}"/>
+                    <p:inputText id="email" value="#{employeeForm.employee.email}" required="true" type="email"
+                                 maxlength="150" label="#{msg['employee.email']}" autocomplete="off"/>
+                    <p:message for="email"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="phone" value="#{msg['employee.phone']}"/>
+                    <p:inputText id="phone" value="#{employeeForm.employee.phone}" type="tel" maxlength="30"
+                                 label="#{msg['employee.phone']}" autocomplete="off"/>
+                    <p:message for="phone"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="department" value="#{msg['employee.department']}"/>
+                    <p:selectOneMenu id="department" value="#{employeeForm.employee.department}" required="true"
+                                     label="#{msg['employee.department']}">
+                        <f:selectItem itemLabel="#{msg['action.choose']}" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{options.departments}" var="d" itemValue="#{d}"
+                                       itemLabel="#{msg['department.'.concat(d)]}"/>
+                    </p:selectOneMenu>
+                    <p:message for="department"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="designation" value="#{msg['employee.designation']}"/>
+                    <p:inputText id="designation" value="#{employeeForm.employee.designation}" required="true"
+                                 maxlength="100" label="#{msg['employee.designation']}"/>
+                    <p:message for="designation"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="joiningDate" value="#{msg['employee.joiningDate']}"/>
+                    <p:datePicker id="joiningDate" value="#{employeeForm.employee.joiningDate}" required="true"
+                                  pattern="dd/MM/yyyy" placeholder="dd/mm/yyyy" showIcon="true"
+                                  maxdate="#{employeeForm.today}" monthNavigator="true" yearNavigator="true"
+                                  yearRange="1980:#{employeeForm.today.year}" label="#{msg['employee.joiningDate']}"/>
+                    <p:message for="joiningDate"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="salary" value="#{msg['employee.salary']}"/>
+                    <p:inputNumber id="salary" value="#{employeeForm.employee.salary}" required="true" minValue="0"
+                                   symbol="৳" decimalPlaces="0" decimalSeparator="." thousandSeparator=","
+                                   label="#{msg['employee.salary']}"/>
+                    <p:message for="salary"/>
+                </div>
+                <div class="form-field">
+                    <p:outputLabel for="status" value="#{msg['employee.status']}"/>
+                    <p:selectOneMenu id="status" value="#{employeeForm.employee.status}" required="true"
+                                     label="#{msg['employee.status']}">
+                        <f:selectItems value="#{options.statuses}" var="s" itemValue="#{s}"
+                                       itemLabel="#{msg['status.'.concat(s)]}"/>
+                    </p:selectOneMenu>
+                    <p:message for="status"/>
+                </div>
+            </div>
+            <div class="form-actions">
+                <p:commandButton id="save" value="#{msg['action.save']}" action="#{employeeForm.save}" update="@form"/>
+                <p:linkButton value="#{msg['action.cancel']}" outcome="/employees/list"
+                              styleClass="p-button-secondary p-button-flat"/>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
