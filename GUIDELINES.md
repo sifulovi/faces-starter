@@ -87,6 +87,7 @@ Example: orders.
 ## Text and languages
 
 - No text directly in pages or beans. Add each key to both `messages.properties` and `messages_bn.properties`.
+- For Bangla, use the terms and style in [GLOSSARY.md](GLOSSARY.md).
 - Use `#{msg['key']}` in pages and `messages.info("key", value)` in beans.
 - Messages shown from beans need a doubled apostrophe: `can''t`.
 - Show numbers, money and dates with `fmt` (`#{fmt.money(e.salary)}`), which also gives Bangla digits.

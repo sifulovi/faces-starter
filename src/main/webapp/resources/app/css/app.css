@@ -228,7 +228,7 @@ main:focus { outline: none; }
     .table-panel .p-reflow-dropdown { margin-block: .75rem .25rem; }
     /* Search and Clear share the first line, the dropdowns the second. */
     .filters { display: flex; flex-wrap: wrap; padding-block-end: 0; }
-    .filters > .p-inputtext { flex: 1 1 calc(100% - 7rem); width: auto; min-width: 0; }
+    .filters > .p-inputtext { flex: 1 1 calc(100% - 9rem); width: auto; min-width: 0; }
     .filters > .p-button { order: 1; }
     .filters > .p-selectonemenu { order: 2; flex: 1 1 calc(50% - .375rem); width: auto; min-width: 0 !important; }
 }
