@@ -42,9 +42,16 @@ main:focus { outline: none; }
 }
 .brand img { flex: none; }
 
+/* ---- Behind dialogs ---- */
+.p-dialog-mask, .sidebar-backdrop {
+    background: light-dark(rgb(24 36 51 / .28), var(--p-mask-background));
+    backdrop-filter: blur(4px);
+}
+
 /* ---- Sidebar ---- */
+/* Keep below 1000: PrimeFaces dialogs start there and must cover the whole page. */
 .sidebar {
-    position: fixed; z-index: 1100; inset-block: 0; inset-inline-start: 0;
+    position: fixed; z-index: 950; inset-block: 0; inset-inline-start: 0;
     width: var(--sidebar-width);
     overflow: hidden auto;
     background: var(--p-content-background);
@@ -190,13 +197,48 @@ main:focus { outline: none; }
     .sidebar { width: min(var(--sidebar-width), 85vw); transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility 0s .2s; }
     [dir="rtl"] .sidebar { transform: translateX(100%); }
     .sidebar-open .sidebar { transform: none; visibility: visible; transition: transform .2s; }
-    .sidebar-open .sidebar-backdrop { position: fixed; z-index: 1050; inset: 0; background: var(--p-mask-background); }
+    .sidebar-open .sidebar-backdrop { position: fixed; z-index: 940; inset: 0; }
     .sidebar-open body { overflow: hidden; }
 }
-/* Stacked table rows (p:dataTable reflow): keep two-line values beside their label. */
-@media (max-width: 639.98px) {
-    .table-panel .p-datatable-reflow td { padding-inline: 1.25rem; }
-    .cell { display: inline-block; max-width: calc(100% - 7.5rem); vertical-align: top; }
+/*
+ * Tables with reflow="true" become a list of cards: the first column is the title, .cell-actions sits beside it, and
+ * the other columns follow as small label-and-value pairs.
+ */
+@media (max-width: 640.98px) {
+    .table-panel .p-datatable-reflow .p-datatable-data {
+        > tr:not(.p-datatable-empty-message) { display: flex; flex-wrap: wrap; gap: .625rem 1rem; padding: .875rem 1.25rem; }
+        > tr > td[role="gridcell"]:not(.p-hidden) {
+            float: none; flex: 1 1 calc(50% - .5rem); order: 2; width: auto !important; min-width: 0; padding: 0;
+            overflow-wrap: anywhere;
+        }
+        > tr > td[role="gridcell"]:first-child { flex: 1 1 calc(100% - 8rem); order: 0; font-weight: 600; }
+        > tr > td[role="gridcell"]:has(.cell-actions) { flex: 0 0 max-content; order: 1; margin-block: -.25rem; margin-inline-end: -.5rem; }
+        > tr > td[role="gridcell"] > .p-column-title {
+            display: block; min-width: 0; max-width: none; margin: 0 0 .125rem;
+            color: var(--p-text-muted-color); font-size: .8125rem; font-weight: 400;
+        }
+        > tr > td[role="gridcell"]:is(:first-child, :has(.cell-actions)) > .p-column-title { display: none; }
+        .cell-sub { font-weight: 400; }
+    }
+    .table-panel .p-reflow-dropdown { margin-block: .75rem .25rem; }
+    /* Search and Clear share the first line, the dropdowns the second. */
+    .filters { display: flex; flex-wrap: wrap; padding-block-end: 0; }
+    .filters > .p-inputtext { flex: 1 1 calc(100% - 7rem); width: auto; min-width: 0; }
+    .filters > .p-button { order: 1; }
+    .filters > .p-selectonemenu { order: 2; flex: 1 1 calc(50% - .375rem); width: auto; min-width: 0 !important; }
+}
+@media (min-width: 480px) and (max-width: 640.98px) {
+    .table-panel .p-datatable-reflow .p-datatable-data > tr > td[role="gridcell"]:not(:first-child, :has(.cell-actions)) { flex-basis: calc(25% - .75rem); }
+}
+/* Narrow tables: columns take the width their text needs, so words and emails are not broken. */
+@media (min-width: 641px) and (max-width: 991.98px) {
+    .table-panel .p-datatable-reflow {
+        table { table-layout: auto; }
+        :is(th, td) { width: auto !important; padding-inline: .5rem; }
+        :is(th, td):first-child { padding-inline-start: 1.25rem; }
+        :is(th, td):last-child { padding-inline-end: 1.25rem; }
+        .cell-sub { overflow-wrap: normal; }
+    }
 }
 @media (max-width: 575.98px) {
     .user-button span { display: none; }
@@ -204,7 +246,7 @@ main:focus { outline: none; }
 }
 
 /* ---- Wider screens ---- */
-@media (min-width: 640px) {
+@media (min-width: 641px) {
     .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .form-grid .wide { grid-column: 1 / -1; }
     .filters { grid-template-columns: minmax(12rem, 2fr) 1fr 1fr auto; align-items: center; }
