@@ -12,8 +12,11 @@ You need JDK 21 or later, Maven and PostgreSQL. GlassFish is downloaded on the f
 ```bash
 sudo -u postgres psql < setup-database.sql    # once: creates the faces_starter role and database
 mvn package cargo:run                         # http://localhost:8080, Ctrl+C stops it
-mvn package cargo:redeploy                    # in a second terminal: apply your changes
+./dev.sh                                      # in a second terminal: apply changes as you save
 ```
+
+With `dev.sh`, refresh the browser after changing a page, CSS or script. Java and translation changes redeploy the app,
+which takes about 10 seconds. To redeploy by hand, run `mvn package cargo:redeploy`.
 
 The first start creates the tables, example employees and the user `admin`. Find its temporary password with:
 
