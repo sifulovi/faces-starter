@@ -4,15 +4,18 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
+import org.omnifaces.cdi.Param;
+import org.omnifaces.cdi.ViewScoped;
+
 import com.sio.starter.data.Conflicts;
 import com.sio.starter.i18n.Messages;
+import com.sio.starter.web.PathId;
 import com.sio.starter.web.Responses;
 
-/** Creates an employee, or edits the one in the {@code id} request parameter. */
+/** Creates an employee, or edits the one whose id is in the address: /employees/form/3. */
 @Named("employeeForm")
 @ViewScoped
 public class EmployeeFormBean implements Serializable {
@@ -24,10 +27,15 @@ public class EmployeeFormBean implements Serializable {
     @Inject
     private Messages messages;
 
+    @Inject
+    @Param(pathIndex = 0)
+    private String pathId;
+
     private Long id;
     private Employee employee = new Employee();
 
     public void load() throws IOException {
+        id = PathId.parse(pathId);
         if (id == null) {
             return;
         }
@@ -61,7 +69,5 @@ public class EmployeeFormBean implements Serializable {
     public boolean isNew() { return employee.getId() == null; }
     public LocalDate getToday() { return LocalDate.now(); }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
     public Employee getEmployee() { return employee; }
 }

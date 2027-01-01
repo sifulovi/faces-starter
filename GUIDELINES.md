@@ -21,6 +21,8 @@ Example: orders.
 
 - Hiding a button or menu entry is not protection. Always do step 4 as well.
 - A page missing from `AccessFilter` is open to every signed-in user.
+- Keep `FORWARD` in `AccessFilter` and `FACES_VIEWS_FILTER_AFTER_DECLARED_FILTERS` in `web.xml`. They make sure addresses
+  such as `/employees/form/3` are checked too.
 - In pages, check access with `#{user.can('order.edit')}`.
 - Changes are always form posts (`p:commandButton`), never plain links or view actions. GlassFish does not send `SameSite`
   on the session cookie, so a link that changes data could be triggered from another site.
@@ -40,6 +42,22 @@ Example: orders.
 - Catch save conflicts with `Conflicts.isConflict`, so nobody overwrites someone else's change unnoticed.
 - For a record that does not exist, call `Responses.error(404)`.
 - In this PrimeFaces version, components use `ref`, not `widgetVar`. Scripts still find them with `PF('name')`.
+
+### Loading data and addresses
+
+- Load a page's data with a view action, not `@PostConstruct`:
+  `<f:metadata><o:viewAction action="#{orderList.load}"/></f:metadata>` inside `<ui:define name="metadata">`. The method is
+  public. `@PostConstruct` is only for setup that belongs to no page, as in `LocaleBean` and `Passwords`.
+- For beans that live as long as the page, use `org.omnifaces.cdi.ViewScoped`, not `jakarta.faces.view.ViewScoped`. With the
+  standard one, opening several pages at once right after signing in can lose the loaded data.
+- Record ids go in the address: `/orders/view/3`. Link with `<o:pathParam value="#{o.id}"/>` inside `h:link` or
+  `p:linkButton`, and read it with `@Inject @Param(pathIndex = 0) String pathId` and `PathId.parse(pathId)`.
+- To make an address readable, add the name after the id: `<o:pathParam value="#{fmt.slug(o.name)}"/>`. Only the id counts.
+  OmniFaces' own `o:prettyURL` drops Bangla letters, so do not use it for names.
+- Leave addresses without `.xhtml`. Keep `FACES_VIEWS_SCAN_PATHS` in `web.xml` as one pattern: listing folders separately
+  causes endless redirects.
+- OmniFaces has more functions, such as `o:formatBytes` and `o:abbreviate`; see the OmniFaces page under Components.
+- After a failed save, the first wrong field gets the focus and its label turns red. The templates do this for every form.
 
 ### Tables
 

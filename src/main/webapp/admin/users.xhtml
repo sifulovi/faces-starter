@@ -3,8 +3,15 @@
                 xmlns:h="jakarta.faces.html"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:p="primefaces"
+                xmlns:o="omnifaces"
                 xmlns:app="starter"
                 template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <o:viewAction action="#{users.load}"/>
+        </f:metadata>
+    </ui:define>
 
     <ui:define name="title">#{msg['nav.users']}</ui:define>
 
@@ -34,7 +41,7 @@
                         <p:linkButton icon="pi pi-pencil" outcome="/admin/user" rendered="#{users.canManage(u)}"
                                       title="#{msg['action.edit']} #{u.fullName}" ariaLabel="#{msg['action.edit']} #{u.fullName}"
                                       styleClass="p-button-secondary p-button-flat">
-                            <f:param name="id" value="#{u.id}"/>
+                            <o:pathParam value="#{u.id}"/>
                         </p:linkButton>
                         <p:commandButton id="reset" icon="pi pi-key" action="#{users.resetPassword(u)}"
                                          rendered="#{users.canManage(u) and u.id ne user.id}"

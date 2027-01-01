@@ -7,7 +7,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -36,13 +35,13 @@ public class DashboardBean {
     @Inject
     private FormatBean format;
 
-    private List<Employee> staff;
-    private List<Point> byDepartment;
-    private List<Point> byYear;
-    private List<Employee> newest;
+    private List<Employee> staff = List.of();
+    private List<Point> byDepartment = List.of();
+    private List<Point> byYear = List.of();
+    private List<Employee> newest = List.of();
 
-    @PostConstruct
-    void init() {
+    /** Called by the page for users who can view employees; the others get a page without figures. */
+    public void load() {
         List<Employee> all = service.findAll();
         staff = all.stream().filter(e -> e.getStatus() != EmployeeStatus.INACTIVE).toList();
         byDepartment = Arrays.stream(Department.values())

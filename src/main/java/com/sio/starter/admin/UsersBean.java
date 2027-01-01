@@ -4,10 +4,10 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+
+import org.omnifaces.cdi.ViewScoped;
 
 import com.sio.starter.i18n.Messages;
 import com.sio.starter.security.AccessException;
@@ -29,8 +29,7 @@ public class UsersBean implements Serializable {
     private User passwordUser;
     private String temporaryPassword;
 
-    @PostConstruct
-    void load() {
+    public void load() {
         all = service.findAll();
     }
 

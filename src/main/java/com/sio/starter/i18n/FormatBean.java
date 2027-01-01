@@ -36,6 +36,12 @@ public class FormatBean {
                 .format(value);
     }
 
+    /** Text for an address: "Afsana Mimi" becomes "afsana-mimi". Bangla letters stay. */
+    public String slug(String value) {
+        return value == null ? "" : value.toLowerCase(Locale.ROOT)
+                .replaceAll("[^\\p{L}\\p{M}\\p{N}]+", "-").replaceAll("^-|-$", "");
+    }
+
     /** A year without a thousands separator. */
     public String year(int value) {
         NumberFormat format = NumberFormat.getIntegerInstance(localeBean.getLocale());

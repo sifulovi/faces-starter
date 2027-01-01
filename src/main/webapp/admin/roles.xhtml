@@ -3,8 +3,15 @@
                 xmlns:h="jakarta.faces.html"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:p="primefaces"
+                xmlns:o="omnifaces"
                 xmlns:app="starter"
                 template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <o:viewAction action="#{roles.load}"/>
+        </f:metadata>
+    </ui:define>
 
     <ui:define name="title">#{msg['nav.roles']}</ui:define>
 
@@ -32,7 +39,7 @@
                         <p:linkButton icon="pi pi-pencil" outcome="/admin/role" rendered="#{r.editable}"
                                       title="#{msg['action.edit']} #{r.role.name}" ariaLabel="#{msg['action.edit']} #{r.role.name}"
                                       styleClass="p-button-secondary p-button-flat">
-                            <f:param name="id" value="#{r.role.id}"/>
+                            <o:pathParam value="#{r.role.id}"/>
                         </p:linkButton>
                         <p:commandButton id="delete" icon="pi pi-trash" action="#{roles.delete(r.role)}" rendered="#{r.editable}"
                                          process="@this" update="table" title="#{msg['action.delete']} #{r.role.name}"

@@ -4,6 +4,7 @@
       xmlns:h="jakarta.faces.html"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:p="primefaces"
+      xmlns:o="omnifaces"
       xmlns:app="starter"
       lang="#{localeBean.language}" dir="#{p:dir()}">
 
@@ -26,6 +27,8 @@
         <main class="plain-main">
             <ui:insert name="content"/>
         </main>
+        <!-- Moves to the first field with an error and marks its label. -->
+        <o:highlight errorClass="has-error"/>
     </h:body>
 </f:view>
 </html>

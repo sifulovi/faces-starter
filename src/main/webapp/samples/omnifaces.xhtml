@@ -1,0 +1,51 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:o="omnifaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">#{msg['nav.omnifaces']}</ui:define>
+    <ui:define name="content">
+        <app:pageHeader title="#{msg['nav.omnifaces']}" text="#{msg['samples.omniText']}"/>
+        <section class="panel">
+            <h2>#{msg['samples.omniNumbers']}</h2>
+            <dl class="details">
+                <div>
+                    <dt>#{msg['samples.omniThousands']}</dt>
+                    <dd>#{o:formatThousands(samples.bigNumber)}</dd>
+                    <dd class="form-help"><code>o:formatThousands(1234567)</code></dd>
+                </div>
+                <div>
+                    <dt>#{msg['samples.omniBytes']}</dt>
+                    <dd>#{o:formatBytes(samples.bigNumber)}</dd>
+                    <dd class="form-help"><code>o:formatBytes(1234567)</code></dd>
+                </div>
+                <div>
+                    <dt>#{msg['samples.omniPercent']}</dt>
+                    <dd>#{o:formatPercent(0.256)}</dd>
+                    <dd class="form-help"><code>o:formatPercent(0.256)</code></dd>
+                </div>
+            </dl>
+        </section>
+        <section class="panel">
+            <h2>#{msg['samples.omniOther']}</h2>
+            <dl class="details">
+                <div>
+                    <dt>#{msg['samples.omniAbbreviate']}</dt>
+                    <dd>#{o:abbreviate(msg['samples.omniText'], 24)}</dd>
+                    <dd class="form-help"><code>o:abbreviate(text, 24)</code></dd>
+                </div>
+                <div>
+                    <dt>#{msg['samples.omniDays']}</dt>
+                    <dd>#{fmt.number(o:daysBetween(samples.employees[0].joiningDate, samples.today))}</dd>
+                    <dd class="form-help"><code>o:daysBetween(start, end)</code></dd>
+                </div>
+                <div>
+                    <dt>#{msg['samples.omniSlug']}</dt>
+                    <dd>#{fmt.slug(samples.employees[0].name)}</dd>
+                    <dd class="form-help"><code>fmt.slug(name)</code></dd>
+                </div>
+            </dl>
+        </section>
+    </ui:define>
+</ui:composition>

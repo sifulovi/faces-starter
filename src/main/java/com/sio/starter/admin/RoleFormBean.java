@@ -4,15 +4,18 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.util.Set;
 
-import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+
+import org.omnifaces.cdi.Param;
+import org.omnifaces.cdi.ViewScoped;
 
 import com.sio.starter.i18n.Messages;
 import com.sio.starter.security.AccessException;
 import com.sio.starter.security.CurrentUser;
 import com.sio.starter.security.Permission;
 import com.sio.starter.security.Role;
+import com.sio.starter.web.PathId;
 import com.sio.starter.web.Responses;
 
 @Named("roleForm")
@@ -28,11 +31,16 @@ public class RoleFormBean implements Serializable {
     @Inject
     private Messages messages;
 
+    @Inject
+    @Param(pathIndex = 0)
+    private String pathId;
+
     private Long id;
     private Role role = new Role();
     private Permission[] permissions = {};
 
     public void load() throws IOException {
+        id = PathId.parse(pathId);
         if (id == null) {
             return;
         }
@@ -68,7 +76,6 @@ public class RoleFormBean implements Serializable {
     public Set<Permission> getAvailable() { return currentUser.permissions(); }
 
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
     public Role getRole() { return role; }
     public Permission[] getPermissions() { return permissions; }
     public void setPermissions(Permission[] permissions) { this.permissions = permissions == null ? new Permission[0] : permissions; }

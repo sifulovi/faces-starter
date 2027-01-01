@@ -4,15 +4,18 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.util.List;
 
-import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+
+import org.omnifaces.cdi.Param;
+import org.omnifaces.cdi.ViewScoped;
 
 import com.sio.starter.i18n.Messages;
 import com.sio.starter.security.AccessException;
 import com.sio.starter.security.CurrentUser;
 import com.sio.starter.security.Role;
 import com.sio.starter.security.User;
+import com.sio.starter.web.PathId;
 import com.sio.starter.web.Responses;
 
 @Named("userForm")
@@ -28,6 +31,10 @@ public class UserFormBean implements Serializable {
     @Inject
     private Messages messages;
 
+    @Inject
+    @Param(pathIndex = 0)
+    private String pathId;
+
     private Long id;
     private User user = new User();
     private List<Role> roles;
@@ -35,6 +42,7 @@ public class UserFormBean implements Serializable {
     private String temporaryPassword;
 
     public void load() throws IOException {
+        id = PathId.parse(pathId);
         roles = service.assignableRoles();
         if (id == null) {
             return;
@@ -75,7 +83,6 @@ public class UserFormBean implements Serializable {
     public boolean isSelf() { return id != null && id.equals(currentUser.getId()); }
 
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
     public User getUser() { return user; }
     public List<Role> getRoles() { return roles; }
     public Long[] getRoleIds() { return roleIds; }

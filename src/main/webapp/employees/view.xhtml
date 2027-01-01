@@ -3,13 +3,13 @@
                 xmlns:h="jakarta.faces.html"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:p="primefaces"
+                xmlns:o="omnifaces"
                 xmlns:app="starter"
                 template="/WEB-INF/templates/main.xhtml">
 
     <ui:define name="metadata">
         <f:metadata>
-            <f:viewParam name="id" value="#{employeeView.id}"/>
-            <f:viewAction action="#{employeeView.load}"/>
+            <o:viewAction action="#{employeeView.load}"/>
         </f:metadata>
     </ui:define>
 
@@ -21,7 +21,7 @@
                           styleClass="p-button-secondary p-button-flat"/>
             <p:linkButton value="#{msg['action.edit']}" icon="pi pi-pencil" outcome="/employees/form"
                           rendered="#{user.can('employee.edit')}">
-                <f:param name="id" value="#{employeeView.employee.id}"/>
+                <o:pathParam value="#{employeeView.employee.id}"/>
             </p:linkButton>
         </app:pageHeader>
 

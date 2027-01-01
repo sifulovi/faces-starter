@@ -27,9 +27,17 @@
         <param-name>jakarta.faces.INTERPRET_EMPTY_STRING_SUBMITTED_VALUES_AS_NULL</param-name>
         <param-value>true</param-value>
     </context-param>
-    <!-- /employees/list instead of /employees/list.xhtml -->
+    <!--
+        OmniFaces: /employees/list instead of /employees/list.xhtml. The /* at the end lets pages take values from the
+        address, such as /employees/view/3; read them with @Param(pathIndex = 0).
+    -->
     <context-param>
-        <param-name>jakarta.faces.AUTOMATIC_EXTENSIONLESS_MAPPING</param-name>
+        <param-name>org.omnifaces.FACES_VIEWS_SCAN_PATHS</param-name>
+        <param-value>/*.xhtml/*</param-value>
+    </context-param>
+    <!-- Security: AccessFilter must see a request before OmniFaces forwards it to a page. -->
+    <context-param>
+        <param-name>org.omnifaces.FACES_VIEWS_FILTER_AFTER_DECLARED_FILTERS</param-name>
         <param-value>true</param-value>
     </context-param>
 

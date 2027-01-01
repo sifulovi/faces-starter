@@ -161,6 +161,7 @@ main:focus { outline: none; }
 .form-grid { display: grid; gap: 1.125rem 1.25rem; }
 .form-field { display: flex; flex-direction: column; gap: .375rem; min-width: 0; margin: 0; }
 .form-field > label { font-weight: 500; }
+.form-field > label.has-error { color: light-dark(var(--p-red-700), var(--p-red-300)); }
 .form-field > :is(.p-inputtext, .p-inputtextarea, .p-selectonemenu, .p-selectcheckboxmenu, .p-inputnumber, .p-datepicker, .p-password, .p-autocomplete, .p-spinner),
 .form-field > :is(.p-inputnumber, .p-password, .p-autocomplete) > input { width: 100%; }
 .form-field > .p-datepicker { display: flex; }

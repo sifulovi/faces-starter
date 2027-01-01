@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import jakarta.inject.Inject;
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebFilter;
@@ -15,8 +16,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-/** Decides who can open which page. Every page needs a signed-in user unless it is listed as public. */
-@WebFilter("/*")
+/**
+ * Decides who can open which page. Every page needs a signed-in user unless it is listed as public.
+ * Forwarded requests are checked too, because OmniFaces forwards addresses such as /employees/view/3 to their page.
+ */
+@WebFilter(urlPatterns = "/*", dispatcherTypes = {DispatcherType.REQUEST, DispatcherType.FORWARD})
 public class AccessFilter extends HttpFilter {
 
     private static final long serialVersionUID = 1L;

@@ -3,8 +3,15 @@
                 xmlns:h="jakarta.faces.html"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:p="primefaces"
+                xmlns:o="omnifaces"
                 xmlns:app="starter"
                 template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <o:viewAction action="#{employeeList.load}"/>
+        </f:metadata>
+    </ui:define>
 
     <ui:define name="title">#{msg['nav.employees']}</ui:define>
     <ui:define name="content">
@@ -44,7 +51,7 @@
                          emptyMessage="#{msg['employee.empty']}">
                 <p:column headerText="#{msg['employee.name']}" sortBy="#{e.name}" width="28%">
                     <div class="cell">
-                        <h:link outcome="/employees/view" value="#{e.name}"><f:param name="id" value="#{e.id}"/></h:link>
+                        <h:link outcome="/employees/view" value="#{e.name}"><o:pathParam value="#{e.id}"/><o:pathParam value="#{fmt.slug(e.name)}"/></h:link>
                         <span class="cell-sub">#{e.email}</span>
                     </div>
                 </p:column>
@@ -70,7 +77,7 @@
                                       title="#{msg['action.edit']} #{e.name}"
                                       ariaLabel="#{msg['action.edit']} #{e.name}"
                                       styleClass="p-button-secondary p-button-flat">
-                            <f:param name="id" value="#{e.id}"/>
+                            <o:pathParam value="#{e.id}"/>
                         </p:linkButton>
                         <p:commandButton id="delete" icon="pi pi-trash" rendered="#{user.can('employee.delete')}"
                                          action="#{employeeList.delete(e)}"

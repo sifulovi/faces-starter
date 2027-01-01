@@ -1,6 +1,6 @@
 # Faces Starter
 
-A mobile-responsive admin template: PrimeFaces 17, Jakarta EE 11 and GlassFish 8, in English and Bangla.
+A mobile-responsive admin template: PrimeFaces 17, OmniFaces 5, Jakarta EE 11 and GlassFish 8, in English and Bangla.
 
 It has sign-in through Jakarta Security, users, roles and permissions, PostgreSQL with Flyway migrations, and an
 employee example built on Jakarta Data.

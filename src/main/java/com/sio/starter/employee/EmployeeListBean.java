@@ -4,10 +4,10 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+
+import org.omnifaces.cdi.ViewScoped;
 
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -29,8 +29,7 @@ public class EmployeeListBean implements Serializable {
     private EmployeeFilter filter = new EmployeeFilter();
     private LazyDataModel<Employee> employees;
 
-    @PostConstruct
-    void init() {
+    public void load() {
         employees = new EmployeeModel(service, filter);
     }
 

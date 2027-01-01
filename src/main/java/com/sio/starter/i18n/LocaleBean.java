@@ -1,5 +1,6 @@
 package com.sio.starter.i18n;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.Locale;
 import java.util.Map;
@@ -9,6 +10,8 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Cookie;
+
+import org.omnifaces.util.Faces;
 
 /** Language of the current user: the cookie of an earlier choice, otherwise the browser's language. */
 @Named
@@ -29,14 +32,15 @@ public class LocaleBean implements Serializable {
                 : supported(context.getExternalContext().getRequestLocale().getLanguage());
     }
 
-    /** Remembers the language and reloads the current page with its parameters. */
-    public String change(String language) {
+    /** Remembers the language and opens the current address again. */
+    public void change(String language) throws IOException {
         locale = supported(language);
         FacesContext context = FacesContext.getCurrentInstance();
         String path = context.getExternalContext().getRequestContextPath();
         context.getExternalContext().addResponseCookie(COOKIE, locale.getLanguage(),
                 Map.of("path", path.isEmpty() ? "/" : path, "maxAge", 365 * 24 * 60 * 60, "httpOnly", true));
-        return context.getViewRoot().getViewId() + "?faces-redirect=true&includeViewParams=true";
+        // One slash at the start: "//name" would lead to another site.
+        context.getExternalContext().redirect(Faces.getRequestURIWithQueryString().replaceFirst("^/+", "/"));
     }
 
     private static Locale supported(String language) {

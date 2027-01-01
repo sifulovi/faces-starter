@@ -1,11 +1,14 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:h="jakarta.faces.html"
-                xmlns:ui="jakarta.faces.facelets">
-    <h:form id="languageForm" styleClass="language-switch">
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:o="omnifaces">
+    <!-- Submits to the address in the browser, so the page opens again as it was. Error pages have their own address. -->
+    <o:form id="languageForm" styleClass="language-switch"
+            useRequestURI="#{empty requestScope['jakarta.servlet.error.status_code']}">
         <h:commandLink id="language" styleClass="bar-button" lang="#{localeBean.language eq 'bn' ? 'en' : 'bn'}"
                        action="#{localeBean.change(localeBean.language eq 'bn' ? 'en' : 'bn')}">
             <i class="pi pi-globe" aria-hidden="true"></i>
             <span>#{localeBean.language eq 'bn' ? 'English' : 'বাংলা'}</span>
         </h:commandLink>
-    </h:form>
+    </o:form>
 </ui:composition>
