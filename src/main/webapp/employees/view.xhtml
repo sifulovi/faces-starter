@@ -1,0 +1,56 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                xmlns:app="starter"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="id" value="#{employeeView.id}"/>
+            <f:viewAction action="#{employeeView.load}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="title">#{employeeView.employee.name}</ui:define>
+
+    <ui:define name="content">
+        <app:pageHeader title="#{employeeView.employee.name}" text="#{employeeView.employee.designation}">
+            <p:linkButton value="#{msg['action.back']}" icon="pi pi-arrow-left" outcome="/employees/list"
+                          styleClass="p-button-secondary p-button-flat"/>
+            <p:linkButton value="#{msg['action.edit']}" icon="pi pi-pencil" outcome="/employees/form"
+                          rendered="#{user.can('employee.edit')}">
+                <f:param name="id" value="#{employeeView.employee.id}"/>
+            </p:linkButton>
+        </app:pageHeader>
+
+        <dl class="panel details">
+            <div>
+                <dt>#{msg['employee.email']}</dt>
+                <dd><a href="mailto:#{employeeView.employee.email}">#{employeeView.employee.email}</a></dd>
+            </div>
+            <div>
+                <dt>#{msg['employee.phone']}</dt>
+                <dd><ui:fragment rendered="#{not empty employeeView.employee.phone}"><a href="tel:#{employeeView.employee.phone}">#{employeeView.employee.phone}</a></ui:fragment>
+                    #{empty employeeView.employee.phone ? msg['employee.noPhone'] : ''}</dd>
+            </div>
+            <div>
+                <dt>#{msg['employee.department']}</dt>
+                <dd>#{msg['department.'.concat(employeeView.employee.department)]}</dd>
+            </div>
+            <div>
+                <dt>#{msg['employee.joiningDate']}</dt>
+                <dd>#{fmt.date(employeeView.employee.joiningDate)}</dd>
+            </div>
+            <div>
+                <dt>#{msg['employee.salary']}</dt>
+                <dd>#{fmt.money(employeeView.employee.salary)}</dd>
+            </div>
+            <div>
+                <dt>#{msg['employee.status']}</dt>
+                <dd><p:tag value="#{msg['status.'.concat(employeeView.employee.status)]}" severity="#{employeeView.employee.status.severity}"/></dd>
+            </div>
+        </dl>
+    </ui:define>
+</ui:composition>

@@ -44,7 +44,7 @@
                          emptyMessage="#{msg['employee.empty']}">
                 <p:column headerText="#{msg['employee.name']}" sortBy="#{e.name}" width="28%">
                     <div class="cell">
-                        <h:link outcome="/employees/form" value="#{e.name}" disabled="#{not user.can('employee.edit')}"><f:param name="id" value="#{e.id}"/></h:link>
+                        <h:link outcome="/employees/view" value="#{e.name}"><f:param name="id" value="#{e.id}"/></h:link>
                         <span class="cell-sub">#{e.email}</span>
                     </div>
                 </p:column>

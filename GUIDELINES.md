@@ -31,6 +31,7 @@ Example: orders.
 
 - Start with `app:pageHeader`. Its main action, such as "Add employee", goes inside it.
 - Put content in `.panel`. Lists use `panel table-panel`, forms use `panel form`.
+- To show one record, use `<dl class="panel details">`, as in `employees/view.xhtml`. Names in lists link to it.
 - Forms: one `.form-field` per input inside `.form-grid`, each with `p:outputLabel`, the input and `p:message`. Do not use
   PrimeFlex's `.field`.
 - Form buttons go in `.form-actions`: the main one first, then Cancel.

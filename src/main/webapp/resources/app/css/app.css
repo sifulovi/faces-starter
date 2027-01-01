@@ -173,6 +173,11 @@ main:focus { outline: none; }
 /* 16px stops iOS from zooming into a focused field. */
 @media (pointer: coarse) { input, textarea, select { font-size: 1rem !important; } }
 
+/* ---- Details of one record ---- */
+.details { display: grid; gap: 1.25rem; max-width: 52rem; margin: 0; }
+.details dt { color: var(--p-text-muted-color); font-size: .9375rem; }
+.details dd { margin: .125rem 0 0; font-weight: 500; overflow-wrap: anywhere; }
+
 /* ---- Login and errors ---- */
 .plain { display: flex; flex-direction: column; }
 .plain-bar { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem .75rem 1.25rem; }
@@ -247,7 +252,7 @@ main:focus { outline: none; }
 
 /* ---- Wider screens ---- */
 @media (min-width: 641px) {
-    .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-grid, .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .form-grid .wide { grid-column: 1 / -1; }
     .filters { grid-template-columns: minmax(12rem, 2fr) 1fr 1fr auto; align-items: center; }
 }

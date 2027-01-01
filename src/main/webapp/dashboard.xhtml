@@ -63,7 +63,7 @@
             <h:form id="newestForm">
                 <p:dataTable id="newest" value="#{dashboard.newest}" var="e" reflow="true">
                     <p:column headerText="#{msg['employee.name']}">
-                        <h:link outcome="/employees/form" value="#{e.name}" disabled="#{not user.can('employee.edit')}"><f:param name="id" value="#{e.id}"/></h:link>
+                        <h:link outcome="/employees/view" value="#{e.name}"><f:param name="id" value="#{e.id}"/></h:link>
                     </p:column>
                     <p:column headerText="#{msg['employee.department']}">#{msg['department.'.concat(e.department)]}</p:column>
                     <p:column headerText="#{msg['employee.designation']}">#{e.designation}</p:column>
