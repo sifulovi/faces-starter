@@ -3,7 +3,8 @@
 #   ./rename.sh "Order Desk" com.acme.orders ["অর্ডার ডেস্ক"]
 # The first value is the name people see, the second the Java package, the third the name in Bangla (optional).
 # The project, WAR and database names follow from the first one: order-desk and order_desk.
-# It removes itself and its README section at the end.
+# At the end it removes itself, the screenshots and the README sections about the starter. The starter's license text is
+# kept as LICENSE-starter; choose your own license for the new project.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -53,7 +54,7 @@ if [ -z "$yes" ]; then
 fi
 
 # All names are replaced in one pass, so a new name that contains an old one is safe.
-find . \( -name .git -o -name target -o -name node_modules \) -prune -o -type f ! -name rename.sh ! -name '*.woff2' -print0 |
+find . \( -name .git -o -name target -o -name node_modules \) -prune -o -type f ! -name rename.sh ! -name '*.woff2' ! -name '*.png' ! -name LICENSE -print0 |
     xargs -0 perl -pi -e '
         BEGIN {
             %new = (
@@ -84,7 +85,11 @@ for root in src/main/java src/main/resources; do
     mv "$root/.renaming" "$root/$PACKAGE_PATH"
 done
 
-perl -0pi -e 's/## Start a new project\n.*?(?=^## )//ms' README.md
+perl -0pi -e 's/## Screenshots\n.*?(?=^## Run it)//ms; s/^This is a preview:.*?\n\n//ms; s/\n## License\n.*//s' README.md
+rm -rf docs/dashboard.png docs/employees-dark.png docs/phone-bangla.png
+rmdir docs 2> /dev/null || true
+# The starter's license text has to stay, but it is not the license of the new project.
+mv LICENSE LICENSE-starter
 rm -- rename.sh
 
 cat <<DONE

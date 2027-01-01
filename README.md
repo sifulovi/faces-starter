@@ -5,12 +5,22 @@ A mobile-responsive admin template: PrimeFaces 17, OmniFaces 5, Jakarta EE 11 an
 It has sign-in through Jakarta Security, users, roles and permissions, PostgreSQL with Flyway migrations, and an
 employee example built on Jakarta Data.
 
+This is a preview: it uses a pre-release of PrimeFaces 17, and has no automated tests yet.
+
+## Screenshots
+
+![Dashboard with figures and charts](docs/dashboard.png)
+
+![Employee list in dark mode](docs/employees-dark.png)
+
+<img src="docs/phone-bangla.png" alt="Employee list in Bangla on a phone" width="300">
+
 ## Start a new project
 
 Clone this project into a new folder and rename it. This changes the name, Java package, WAR, database and settings:
 
 ```bash
-git clone git@github.com:sifulovi/faces-starter.git order-desk
+git clone https://github.com/sifulovi/faces-starter.git order-desk
 cd order-desk
 ./rename.sh "Order Desk" com.acme.orders "অর্ডার ডেস্ক"    # the Bangla name is optional
 ```
@@ -66,6 +76,9 @@ Follow [GUIDELINES.md](GUIDELINES.md). It has the steps, and the rules for secur
 
 ## Production
 
+The database password in `pom.xml` and `setup-database.sql` is public and only for development. Use your own database user
+and a strong password on a real server.
+
 `mvn package -Pprod` builds `target/faces-starter.war` without example data. The session cookie is then sent over HTTPS
 only, so put the server behind HTTPS. On your GlassFish, copy the PostgreSQL driver to the domain's `lib` folder and
 create a JDBC connection pool with the JNDI name `jdbc/starter`. The `db.*` settings in `pom.xml` are not in the WAR.
@@ -85,3 +98,8 @@ configurator shows into `app.css`. Use the theme variables (`--p-*`) for colors 
   every change a form post, never a plain link.
 - PrimeFlex has its own `.field` class, so forms here use `.form-field`.
 - The theme configurator's labels are English only; PrimeFaces does not offer translations for them.
+
+## License
+
+[MIT](LICENSE): use it in any project, also commercial, and keep the license text. The Hind Siliguri font has its own
+license, the [SIL Open Font License](src/main/webapp/resources/app/fonts/OFL.txt).
