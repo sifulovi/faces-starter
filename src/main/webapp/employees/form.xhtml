@@ -57,10 +57,9 @@
                 </div>
                 <div class="form-field">
                     <p:outputLabel for="joiningDate" value="#{msg['employee.joiningDate']}"/>
-                    <p:datePicker id="joiningDate" value="#{employeeForm.employee.joiningDate}" required="true"
-                                  pattern="dd/MM/yyyy" placeholder="dd/mm/yyyy" showIcon="true"
-                                  maxdate="#{employeeForm.today}" monthNavigator="true" yearNavigator="true"
-                                  yearRange="1980:#{employeeForm.today.year}" label="#{msg['employee.joiningDate']}"/>
+                    <app:datePicker id="joiningDate" value="#{employeeForm.employee.joiningDate}" required="true"
+                                    max="#{employeeForm.today}" yearRange="1980:#{employeeForm.today.year}"
+                                    label="#{msg['employee.joiningDate']}"/>
                     <p:message for="joiningDate"/>
                 </div>
                 <div class="form-field">

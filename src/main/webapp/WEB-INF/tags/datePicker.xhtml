@@ -1,0 +1,11 @@
+<!-- focusOnSelect closes the calendar once a date is chosen and returns to the input. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces">
+    <p:datePicker id="#{id}" value="#{value}" label="#{label}" required="#{required}" disabled="#{disabled}"
+                  mindate="#{min}" maxdate="#{max}" yearRange="#{yearRange}"
+                  pattern="dd/MM/yyyy" placeholder="dd/mm/yyyy" showIcon="true" focusOnSelect="true"
+                  monthNavigator="true" yearNavigator="true">
+        <ui:insert/>
+    </p:datePicker>
+</ui:composition>

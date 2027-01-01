@@ -34,6 +34,7 @@ Example: orders.
 - To show one record, use `<dl class="panel details">`, as in `employees/view.xhtml`. Names in lists link to it.
 - Forms: one `.form-field` per input inside `.form-grid`, each with `p:outputLabel`, the input and `p:message`. Do not use
   PrimeFlex's `.field`.
+- For dates use `app:datePicker`, not `p:datePicker`. It has the date format built in and closes once a date is chosen.
 - Form buttons go in `.form-actions`: the main one first, then Cancel.
 - After saving, go back to the list and show a message: `messages.keepForRedirect()`, then `messages.info(...)`.
 - Catch save conflicts with `Conflicts.isConflict`, so nobody overwrites someone else's change unnoticed.

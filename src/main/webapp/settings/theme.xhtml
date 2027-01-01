@@ -25,7 +25,7 @@
                         </div>
                         <div class="form-field">
                             <p:outputLabel for="date" value="#{msg['samples.date']}"/>
-                            <p:datePicker id="date" value="#{samples.date}" pattern="dd/MM/yyyy" showIcon="true"/>
+                            <app:datePicker id="date" value="#{samples.date}" label="#{msg['samples.date']}"/>
                         </div>
                         <div class="row-actions wide">
                             <p:commandButton type="button" value="#{msg['action.save']}"/>
