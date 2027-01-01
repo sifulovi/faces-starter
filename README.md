@@ -40,13 +40,7 @@ For another database, pass `-Ddb.url=... -Ddb.user=... -Ddb.password=...`, or se
 
 ## Add a feature
 
-1. Add a migration, such as `V3__orders.sql`. Never edit one that has already run.
-2. Copy the `employee` package and pages.
-3. Add permissions to `Permission` and `SecurityConfig`, and their labels to both message files.
-4. Protect the pages in `AccessFilter` and the service methods with `@RequiresPermission`.
-5. Add the page to `NavigationBean`.
-
-A page without a rule in `AccessFilter` is open to every signed-in user, but never to the public.
+Follow [GUIDELINES.md](GUIDELINES.md). It has the steps, and the rules for security, pages, styles and languages.
 
 ## How access works
 
