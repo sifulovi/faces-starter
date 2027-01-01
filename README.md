@@ -5,6 +5,18 @@ A mobile-responsive admin template: PrimeFaces 17, Jakarta EE 11 and GlassFish 8
 It has sign-in through Jakarta Security, users, roles and permissions, PostgreSQL with Flyway migrations, and an
 employee example built on Jakarta Data.
 
+## Start a new project
+
+Clone this project into a new folder and rename it. This changes the name, Java package, WAR, database and settings:
+
+```bash
+git clone git@github.com:sifulovi/faces-starter.git order-desk
+cd order-desk
+./rename.sh "Order Desk" com.acme.orders "অর্ডার ডেস্ক"    # the Bangla name is optional
+```
+
+It shows what it will do and asks first. The `app:` tags and `starterChart` keep their names.
+
 ## Run it
 
 You need JDK 21 or later, Maven and PostgreSQL. GlassFish is downloaded on the first run.
